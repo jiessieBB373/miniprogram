@@ -1,0 +1,101 @@
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <input 
+      class="search-input" 
+      placeholder="搜索商品" 
+      value="{{keyword}}"
+      bindinput="onSearchInput"
+      bindconfirm="onSearch"
+    />
+    <view class="search-btn" bindtap="onSearch">搜索</view>
+  </view>
+
+  <!-- 分类筛选 -->
+  <!-- 一级分类（大类）横向滚动 -->
+  <scroll-view class="major-category-scroll" scroll-x="true" enhanced="true" show-scrollbar="false">
+    <view class="major-category-list">
+      <view 
+        class="major-category-tag {{selectedMajorId === null ? 'active' : ''}}"
+        data-id="{{null}}"
+        bindtap="onMajorCategoryChange"
+      >
+        全部
+      </view>
+      <view 
+        class="major-category-tag {{selectedMajorId === item.id ? 'active' : ''}}"
+        wx:for="{{majorCategories}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="onMajorCategoryChange"
+      >
+        {{item.name}}
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 二级分类（小类）横向滚动 - 只有选中大类后才显示 -->
+  <scroll-view class="minor-category-scroll" scroll-x="true" enhanced="true" show-scrollbar="false" wx:if="{{minorCategories.length > 0}}">
+    <view class="minor-category-list">
+      <view 
+        class="minor-category-tag {{selectedMinorId === null ? 'active' : ''}}"
+        data-id="{{null}}"
+        bindtap="onMinorCategoryChange"
+      >
+        全部
+      </view>
+      <view 
+        class="minor-category-tag {{selectedMinorId === item.id ? 'active' : ''}}"
+        wx:for="{{minorCategories}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="onMinorCategoryChange"
+      >
+        {{item.name}}
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 商品列表 -->
+  <view class="product-list">
+    <view 
+      class="product-item"
+      wx:for="{{products}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="goProduct"
+    >
+      <image 
+        class="product-image" 
+        src="{{item.imageUrl ? item.imageUrl : '/assets/placeholder.png'}}" 
+        mode="aspectFill"
+      />
+      <view class="product-content">
+        <text class="product-name">{{item.name}}</text>
+        <text class="product-spec">{{item.brand}} · {{item.specification}}</text>
+        <view class="product-bottom">
+          <view class="product-price-wrap">
+            <text class="product-price">¥{{item.wholesalePrice || item.retailPrice}}</text>
+            <text class="product-unit">/{{item.unit}}</text>
+          </view>
+          <text class="product-min">起批{{item.minQuantity}}{{item.unit}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{products.length === 0 && !loading}}">
+      <text>暂无商品</text>
+    </view>
+
+    <!-- 加载状态 -->
+    <view class="loading-more" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+
+    <!-- 没有更多 -->
+    <view class="no-more" wx:if="{{products.length >= total && products.length > 0}}">
+      <text>— 没有更多了 —</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,52 @@
+<view class="container">
+  <view class="section">
+    <view class="section-title">收货信息</view>
+    <view class="form-item">
+      <text class="form-label">收货人</text>
+      <input class="form-input" placeholder="请输入收货人姓名" value="{{contactName}}" bindinput="onContactNameInput"/>
+    </view>
+    <view class="form-item">
+      <text class="form-label">联系电话</text>
+      <input class="form-input" type="number" placeholder="请输入联系电话" value="{{contactPhone}}" bindinput="onContactPhoneInput"/>
+    </view>
+    <picker mode="multiSelector" range="{{multiArray}}" value="{{regionIndex}}" bindchange="bindMultiPickerChange" bindcolumnchange="bindMultiPickerColumnChange">
+      <view class="form-item">
+        <text class="form-label">省市区</text>
+        <view class="region-picker">
+          <text wx:if="{{province && city && district}}" class="region-text">{{province}} {{city}} {{district}}</text>
+          <text wx:else class="region-placeholder">请选择省市区</text>
+          <text class="arrow">></text>
+        </view>
+      </view>
+    </picker>
+    <view class="form-item">
+      <text class="form-label">详细地址</text>
+      <input class="form-input" placeholder="请输入街道、门牌号等详细地址" value="{{detailAddress}}" bindinput="onDetailAddressInput"/>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">商品清单</view>
+    <view class="goods-item" wx:for="{{items}}" wx:key="id">
+      <image class="goods-image" src="{{item.imageUrl ? baseUrl + item.imageUrl : '/assets/placeholder.png'}}" mode="aspectFill"/>
+      <view class="goods-info">
+        <text class="goods-name">{{item.name}}</text>
+        <text class="goods-price">¥{{item.price}} / {{item.unit}}</text>
+      </view>
+      <text class="goods-qty">x{{item.quantity}}</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">备注</view>
+    <textarea class="remark-input" placeholder="选填，可输入特殊要求" bindinput="onRemarkInput"/>
+  </view>
+
+  <view class="bottom-bar">
+    <view class="total-wrap">
+      <text class="total-label">合计:</text>
+      <text class="total-price">¥{{totalAmount}}</text>
+    </view>
+    <button class="btn-submit" bindtap="submitOrder">提交订单</button>
+  </view>
+</view>

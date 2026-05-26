@@ -1,0 +1,99 @@
+<view class="container">
+  <view class="logo-section">
+    <view class="logo-text">批发</view>
+    <text class="title">商户注册</text>
+    <text class="subtitle">加入我们，开启便捷批发</text>
+  </view>
+
+  <view class="register-form">
+    <view class="form-item">
+      <text class="label">用户名</text>
+      <input 
+        type="text" 
+        placeholder="请输入用户名" 
+        value="{{username}}" 
+        bindinput="onUsernameInput"
+        class="input"
+      />
+    </view>
+    
+    <view class="form-item">
+      <text class="label">密码</text>
+      <input 
+        type="password" 
+        placeholder="请输入密码" 
+        value="{{password}}" 
+        bindinput="onPasswordInput"
+        class="input"
+      />
+    </view>
+
+    <view class="form-item">
+      <text class="label">确认密码</text>
+      <input 
+        type="password" 
+        placeholder="请再次输入密码" 
+        value="{{confirmPassword}}" 
+        bindinput="onConfirmPasswordInput"
+        class="input"
+      />
+    </view>
+
+    <view class="form-item">
+      <text class="label">真实姓名</text>
+      <input 
+        type="text" 
+        placeholder="请输入真实姓名" 
+        value="{{realName}}" 
+        bindinput="onRealNameInput"
+        class="input"
+      />
+    </view>
+
+    <view class="form-item">
+      <text class="label">联系电话</text>
+      <input 
+        type="number" 
+        placeholder="请输入联系电话" 
+        value="{{phone}}" 
+        bindinput="onPhoneInput"
+        class="input"
+      />
+    </view>
+
+    <view class="form-item">
+      <text class="label">店铺名称</text>
+      <input 
+        type="text" 
+        placeholder="请输入店铺名称" 
+        value="{{shopName}}" 
+        bindinput="onShopNameInput"
+        class="input"
+      />
+    </view>
+
+    <view class="form-item">
+      <text class="label">店铺地址</text>
+      <input 
+        type="text" 
+        placeholder="请输入店铺地址" 
+        value="{{shopAddress}}" 
+        bindinput="onShopAddressInput"
+        class="input"
+      />
+    </view>
+
+    <button 
+      class="btn-register {{loading ? 'disabled' : ''}}" 
+      bindtap="handleRegister"
+      disabled="{{loading}}"
+    >
+      {{loading ? '注册中...' : '注 册'}}
+    </button>
+  </view>
+
+  <view class="footer">
+    <text class="text-gray">已有账号？</text>
+    <text class="link" bindtap="goLogin">立即登录</text>
+  </view>
+</view>

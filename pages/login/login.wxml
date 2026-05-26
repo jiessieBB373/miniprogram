@@ -1,0 +1,57 @@
+<view class="container">
+  <view class="logo-section">
+    <text class="title">商户批发平台</text>
+    <text class="subtitle">便捷下单 · 品质保障</text>
+  </view>
+
+  <view class="login-form">
+    <view class="form-item">
+      <text class="label">用户名</text>
+      <input 
+        type="text" 
+        placeholder="请输入用户名" 
+        value="{{username}}" 
+        bindinput="onUsernameInput"
+        class="input"
+      />
+    </view>
+    
+    <view class="form-item">
+      <text class="label">密码</text>
+      <input 
+        type="password" 
+        placeholder="请输入密码" 
+        value="{{password}}" 
+        bindinput="onPasswordInput"
+        class="input"
+      />
+    </view>
+
+    <button
+      class="btn-login {{loading ? 'disabled' : ''}}"
+      bindtap="handleLogin"
+      disabled="{{loading}}"
+    >
+      {{loading ? '登录中...' : '登 录'}}
+    </button>
+
+    <view class="divider">
+      <view class="line"></view>
+      <text class="text">或</text>
+      <view class="line"></view>
+    </view>
+
+    <button
+      class="btn-wechat"
+      bindtap="handleWechatLogin"
+    >
+      <text class="wechat-icon">💬</text>
+      <text>微信一键登录</text>
+    </button>
+  </view>
+
+  <view class="footer">
+    <text class="text-gray">还没有账号？</text>
+    <text class="link" bindtap="goRegister">立即注册</text>
+  </view>
+</view>

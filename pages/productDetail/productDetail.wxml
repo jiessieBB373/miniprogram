@@ -1,0 +1,57 @@
+<view class="container" wx:if="{{!loading}}">
+  <!-- 商品图片 -->
+  <swiper class="product-swiper" indicator-dots autoplay>
+    <swiper-item>
+      <image 
+        class="product-image" 
+        src="{{product.imageUrl ? product.imageUrl : '/assets/placeholder.png'}}" 
+        mode="aspectFill"
+      />
+    </swiper-item>
+  </swiper>
+
+  <!-- 商品信息 -->
+  <view class="product-info">
+    <view class="info-header">
+      <text class="product-price">¥{{product.wholesalePrice || product.retailPrice}}</text>
+      <text class="product-unit">/{{product.unit}}</text>
+    </view>
+    <text class="product-name">{{product.name}}</text>
+    <view class="product-meta">
+      <text class="meta-item">{{product.brand}}</text>
+      <text class="meta-item">{{product.specification}}</text>
+      <text class="meta-item">库存: {{product.stock}}{{product.unit}}</text>
+    </view>
+    <view class="product-desc" wx:if="{{product.description}}">
+      <text class="desc-title">商品描述</text>
+      <text class="desc-content">{{product.description}}</text>
+    </view>
+  </view>
+
+  <!-- 购买数量 -->
+  <view class="quantity-section">
+    <text class="quantity-label">购买数量</text>
+    <view class="quantity-control">
+      <view class="qty-btn" bindtap="decrease">-</view>
+      <input 
+        class="qty-input" 
+        type="number" 
+        value="{{quantity}}"
+        bindinput="onQuantityInput"
+      />
+      <view class="qty-btn" bindtap="increase">+</view>
+    </view>
+    <text class="min-hint">起批: {{product.minQuantity}}{{product.unit}}</text>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="bottom-actions">
+    <button class="btn-cart" bindtap="addToCart">加入购物车</button>
+    <button class="btn-buy" bindtap="buyNow">立即下单</button>
+  </view>
+</view>
+
+<!-- 加载中 -->
+<view class="loading" wx:if="{{loading}}">
+  <text>加载中...</text>
+</view>

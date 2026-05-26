@@ -1,0 +1,140 @@
+<view class="admin-mask" wx:if="{{showAdminMask}}">
+  <view class="admin-modal">
+    <view class="admin-modal-title">请选择要管理的商户</view>
+    <view class="admin-merchant-list">
+      <view class="admin-merchant-item" wx:for="{{merchantList}}" wx:key="id"
+        data-id="{{item.id}}" data-name="{{item.shopName}}" bindtap="selectMerchant">
+        <view class="merchant-icon">🏪</view>
+        <view class="merchant-info">
+          <text class="merchant-name">{{item.shopName}}</text>
+          <text class="merchant-username">{{item.username}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="admin-modal-tip" wx:if="{{merchantList.length === 0}}">暂无可管理的商户</view>
+  </view>
+</view>
+
+<view class="current-merchant" wx:if="{{isAdmin && selectedMerchantName}}">
+  <text>当前管理：{{selectedMerchantName}}</text>
+  <text class="change-btn" bindtap="changeMerchant">切换</text>
+</view>
+
+<view class="container">
+<!-- 搜索栏 -->
+<view class="search-bar-wrap">
+    <view class="search-bar">
+      <input 
+        class="search-input" 
+        placeholder="搜索商品" 
+        value="{{searchKeyword}}"
+        bindinput="onSearchInput"
+        bindconfirm="onSearch"
+        focus="{{searchFocus}}"
+      />
+      <view class="search-btn" bindtap="onSearch">搜索</view>
+    </view>
+    <!-- 搜索结果下拉 -->
+    <view class="search-results" wx:if="{{searchKeyword && searchResults.length > 0}}">
+      <view 
+        class="search-result-item" 
+        wx:for="{{searchResults}}" 
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="goProduct"
+      >
+        <image class="result-image" src="{{item.imageUrl || '/assets/placeholder.png'}}" mode="aspectFill" />
+        <view class="result-info">
+          <text class="result-name">{{item.name}}</text>
+          <text class="result-brand">{{item.brand}} · {{item.specification}}</text>
+          <text class="result-price">¥{{item.wholesalePrice || item.retailPrice}}/{{item.unit}}</text>
+        </view>
+      </view>
+    </view>
+    <!-- 无结果提示 -->
+    <view class="search-results" wx:if="{{searchResults.length === 0 && searchLoading === false && hasSearched}}">
+      <view class="search-empty">
+        <text>未找到相关商品</text>
+      </view>
+    </view>
+    <!-- 遮罩层，点击关闭搜索结果 -->
+    <view class="search-mask" wx:if="{{searchResults.length > 0}}" bindtap="closeSearch"></view>
+  </view>
+
+  <!-- 分类导航 -->
+  <view class="category-section" wx:if="{{!showAdminMask}}">
+  <view class="section-header">
+    <view class="section-title">商品分类</view>
+    <view class="more-btn" bindtap="goAllCategories">
+      <text>更多</text>
+      <text class="arrow">></text>
+    </view>
+  </view>
+  
+  <!-- 一级分类（大类）网格展示 -->
+  <view class="major-category-grid">
+    <view 
+      class="major-category-item" 
+      wx:for="{{majorCategories}}" 
+      wx:key="id"
+      data-id="{{item.id}}"
+      data-name="{{item.name}}"
+      bindtap="goCategory"
+    >
+      <view class="major-category-icon">{{item.name.charAt(0)}}</view>
+      <text class="major-category-name">{{item.name}}</text>
+    </view>
+  </view>
+</view>
+
+  <!-- 热门商品 -->
+  <view class="product-section" wx:if="{{!showAdminMask}}">
+    <view class="section-title">热门商品</view>
+    <view class="product-grid">
+      <view 
+        class="product-card" 
+        wx:for="{{hotProducts}}" 
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="goProduct"
+      >
+        <image 
+          class="product-image" 
+          src="{{item.imageUrl ? baseUrl + item.imageUrl : '/assets/placeholder.png'}}" 
+          mode="aspectFill"
+        />
+        <view class="product-info">
+          <text class="product-name">{{item.name}}</text>
+          <text class="product-brand">{{item.brand}}</text>
+          <view class="product-bottom">
+            <text class="product-price">¥{{item.wholesalePrice || item.retailPrice}}</text>
+            <text class="product-unit">/{{item.unit}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最近订单 -->
+  <view class="order-section" wx:if="{{recentOrders.length > 0 && !showAdminMask}}">
+    <view class="section-title">最近订单</view>
+    <view class="order-list">
+      <view 
+        class="order-item" 
+        wx:for="{{recentOrders}}" 
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="goOrderDetail"
+      >
+        <view class="order-header">
+          <text class="order-no">{{item.orderNo}}</text>
+          <text class="order-status" style="color: {{item.statusColor}}">{{item.statusName}}</text>
+        </view>
+        <view class="order-info">
+          <text class="order-amount">¥{{item.payAmount}}</text>
+          <text class="order-time">{{item.createTime}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

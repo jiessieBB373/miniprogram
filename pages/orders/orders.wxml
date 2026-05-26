@@ -1,0 +1,97 @@
+<view class="container">
+  <view class="role-tip" wx:if="{{isAdmin}}">
+    <text>管理员视角 - 仅可查看，不可操作订单</text>
+  </view>
+  <!-- 状态筛选 -->
+  <view class="status-tabs">
+    <view 
+      class="tab-item {{status === '' ? 'active' : ''}}"
+      data-status=""
+      bindtap="onStatusChange"
+    >全部</view>
+    <view 
+      class="tab-item {{status === 'PENDING' ? 'active' : ''}}"
+      data-status="PENDING"
+      bindtap="onStatusChange"
+    >待处理</view>
+    <view 
+      class="tab-item {{status === 'CONFIRMED' ? 'active' : ''}}"
+      data-status="CONFIRMED"
+      bindtap="onStatusChange"
+    >已确认</view>
+    <view 
+      class="tab-item {{status === 'DELIVERING' ? 'active' : ''}}"
+      data-status="DELIVERING"
+      bindtap="onStatusChange"
+    >配送中</view>
+    <view 
+      class="tab-item {{status === 'COMPLETED' ? 'active' : ''}}"
+      data-status="COMPLETED"
+      bindtap="onStatusChange"
+    >已完成</view>
+  </view>
+
+  <!-- 订单列表 -->
+  <view class="order-list">
+    <view 
+      class="order-item"
+      wx:for="{{orders}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="goOrderDetail"
+    >
+      <view class="order-header">
+        <text class="order-no">{{item.orderNo}}</text>
+        <text class="merchant-name" wx:if="{{isAdmin && item.merchantName}}">{{item.merchantName}}</text>
+        <text class="order-status" style="color: {{item.statusColor}}">{{item.statusName}}</text>
+      </view>
+      <view class="customer-info" wx:if="{{(isAdmin || isMerchant) && item.customerName}}">
+        <text>客户：{{item.customerName}}</text>
+      </view>
+      
+      <view class="order-goods">
+        <view class="goods-item" wx:for="{{item.items}}" wx:for-item="goods" wx:key="id">
+          <text class="goods-name">{{goods.productName}}</text>
+          <view class="goods-right">
+            <text class="goods-price">¥{{goods.subtotal}}</text>
+            <text class="goods-qty">x{{goods.quantity}}</text>
+          </view>
+        </view>
+        <view class="goods-more" wx:if="{{item.items && item.items.length > 2}}">
+          共{{item.items.length}}种商品
+        </view>
+      </view>
+
+      <view class="order-footer">
+        <text class="order-time">{{item.createTime}}</text>
+        <view class="order-right">
+          <text class="order-amount">¥{{item.payAmount}}</text>
+          <view class="order-actions" catchtap="stopPropagation">
+            <view 
+              class="btn-cancel"
+              wx:if="{{isCustomer && item.status === 'PENDING'}}"
+              data-id="{{item.id}}"
+              catchtap="cancelOrder"
+            >取消订单</view>
+            <block wx:if="{{isMerchant}}">
+            <view class="btn-confirm" wx:if="{{item.status === 'PENDING'}}" data-id="{{item.id}}" catchtap="confirmOrder">接单</view>
+            <view class="btn-deliver" wx:if="{{item.status === 'CONFIRMED'}}" data-id="{{item.id}}" catchtap="deliverOrder">开始配送</view>
+            <view class="btn-complete" wx:if="{{item.status === 'DELIVERING'}}" data-id="{{item.id}}" catchtap="completeOrder">确认完成</view>
+            <view class="btn-cancel" wx:if="{{item.status !== 'COMPLETED' && item.status !== 'CANCELLED'}}" data-id="{{item.id}}" catchtap="cancelOrder">取消</view>
+          </block>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{orders.length === 0 && !loading}}">
+      <text>暂无订单</text>
+    </view>
+
+    <!-- 加载状态 -->
+    <view class="loading-more" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+  </view>
+</view>
